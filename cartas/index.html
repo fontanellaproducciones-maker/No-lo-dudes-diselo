@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#6B5B95">
+    <meta name="description" content="Escribe lo que no te atreves a decir. Sana, reconecta, libera.">
+    
+    <!-- iOS Meta Tags -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Cartas Pendientes">
+    <link rel="apple-touch-icon" href="/icons/icon-192.png">
+    
+    <title>No lo dudes,diselo - Palabras que esperan ser dichas</title>
+    
+    <link rel="manifest" href="/manifest.json">
+    <link rel="icon" type="image/svg+xml" href="/icons/favicon.svg">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="welcome-page">
+    <div class="container">
+        <div class="header-logo">
+            <h1 class="app-title">✉️ No lo dudes,diselo</h1>
+            <p class="tagline">Palabras que esperan ser dichas</p>
+        </div>
+
+        <div class="welcome-content">
+            <h2 class="question">¿Hay algo que aún no has dicho?</h2>
+            
+            <div class="emotion-cards">
+                <div class="card">
+                    <span class="icon">💔</span>
+                    <p>Para alguien con quien rompiste el vínculo</p>
+                </div>
+                <div class="card">
+                    <span class="icon">🕊️</span>
+                    <p>Para alguien que ya no está</p>
+                </div>
+                <div class="card">
+                    <span class="icon">💕</span>
+                    <p>Para alguien querido</p>
+                </div>
+                <div class="card">
+                    <span class="icon">🌱</span>
+                    <p>Para ti mismo</p>
+                </div>
+            </div>
+
+            <button class="btn-primary" onclick="location.href='/escribir.html'">
+                Escribir mi carta
+            </button>
+
+            <a href="/muro.html" class="link-secondary">Ver cartas anónimas de otros</a>
+        </div>
+
+        <!-- Install prompt (aparece solo si es instalable) -->
+        <div id="install-prompt" class="install-prompt hidden">
+            <p>📱 Instala esta app para acceder más rápido</p>
+            <button class="btn-install" id="btn-install">Instalar</button>
+            <button class="btn-dismiss" id="btn-dismiss">✕</button>
+        </div>
+    </div>
+
+    <script src="/js/app.js"></script>
+    <script src="/js/navigation.js"></script>
+</body>
+</html>

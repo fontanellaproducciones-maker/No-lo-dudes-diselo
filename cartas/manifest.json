@@ -1,0 +1,44 @@
+{
+  "name": "Cartas Pendientes",
+  "short_name": "Cartas",
+  "description": "Escribe lo que no te atreves a decir. Sana, reconecta, libera.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#F5F5F5",
+  "theme_color": "#6B5B95",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["health", "lifestyle", "wellness"],
+  "lang": "es-ES",
+  "dir": "ltr",
+  "shortcuts": [
+    {
+      "name": "Escribir carta",
+      "short_name": "Escribir",
+      "description": "Comienza a escribir una nueva carta",
+      "url": "/escribir.html",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Ver muro",
+      "short_name": "Muro",
+      "description": "Ver cartas anónimas de otros",
+      "url": "/muro.html",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }]
+    }
+  ]
+}

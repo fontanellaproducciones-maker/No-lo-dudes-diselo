@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#6B5B95">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <title>Muro de Cartas - Cartas Pendientes</title>
+    <link rel="manifest" href="/manifest.json">
+    <link rel="icon" type="image/svg+xml" href="/icons/favicon.svg">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="wall-page">
+    <div class="container">
+        <header class="page-header">
+            <button class="btn-back" onclick="location.href='/'">← Inicio</button>
+            <h2>Muro de Cartas Anónimas</h2>
+        </header>
+
+        <div class="wall-intro">
+            <p>Estas son cartas que otros han escrito y decidido compartir. No estás solo/a.</p>
+        </div>
+
+        <div id="letters-wall" class="letters-grid"></div>
+    </div>
+
+    <script src="/js/app.js"></script>
+    <script>
+        // Cargar cartas del "muro público"
+        let publicLetters = JSON.parse(localStorage.getItem('publicLetters')) || [];
+        
+        // Añadir algunas cartas de ejemplo si está vacío
+        if (publicLetters.length === 0) {
+            publicLetters = [
+                {
+                    content: "Papá, sé que nunca nos dijimos te quiero. Pero lo siento cada vez que recuerdo tu risa. Ojalá lo hubieras sabido.",
+                    recipientType: "fallecido",
+                    timestamp: new Date(Date.now() - 86400000).toISOString(),
+                    id: 1
+                },
+                {
+                    content: "Te perdí en el silencio. No por falta de amor, sino por miedo a ser vulnerable. Si pudieras leer esto, sabrías que nunca dejé de pensar en ti.",
+                    recipientType: "roto",
+                    timestamp: new Date(Date.now() - 172800000).toISOString(),
+                    id: 2
+                },
+                {
+                    content: "A mí mismo: perdónate. Hiciste lo mejor que pudiste con lo que sabías en ese momento. Mereces paz.",
+                    recipientType: "mismo",
+                    timestamp: new Date(Date.now() - 259200000).toISOString(),
+                    id: 3
+                }
+            ];
+        }
+
+        // Renderizar cartas
+        const wallContainer = document.getElementById('letters-wall');
+        
+        const recipientLabels = {
+            querido: '💕 Para alguien querido',
+            roto: '💔 Para alguien perdido',
+            fallecido: '🕊️ Para alguien que ya no está',
+            mismo: '🌱 Para mí mismo/a',
+            anonimo: '🌍 Anónimo'
+        };
+        
+        publicLetters.slice().reverse().forEach(letter => {
+            const letterCard = document.createElement('div');
+            letterCard.className = 'letter-card';
+            
+            const timeAgo = getTimeAgo(new Date(letter.timestamp));
+            
+            letterCard.innerHTML = `
+                <div class="letter-header">
+                    <span class="letter-type">${recipientLabels[letter.recipientType] || '✉️ Carta'}</span>
+                    <span class="letter-time">${timeAgo}</span>
+                </div>
+                <div class="letter-body">
+                    <p>${letter.content}</p>
+                </div>
+                <div class="letter-footer">
+                    <button class="btn-reaction" onclick="reactToLetter(${letter.id})">
+                        💙 <span id="count-${letter.id}">0</span>
+                    </button>
+                </div>
+            `;
+            
+            wallContainer.appendChild(letterCard);
+        });
+
+        function getTimeAgo(date) {
+            const seconds = Math.floor((new Date() - date) / 1000);
+            const intervals = {
+                año: 31536000,
+                mes: 2592000,
+                semana: 604800,
+                día: 86400,
+                hora: 3600,
+                minuto: 60
+            };
+            
+            for (let [name, secondsInInterval] of Object.entries(intervals)) {
+                const interval = Math.floor(seconds / secondsInInterval);
+                if (interval >= 1) {
+                    return `Hace ${interval} ${name}${interval > 1 ? 's' : ''}`;
+                }
+            }
+            return 'Hace unos momentos';
+        }
+
+        function reactToLetter(id) {
+            const countEl = document.getElementById(`count-${id}`);
+            countEl.textContent = parseInt(countEl.textContent) + 1;
+            
+            // Guardar reacción en localStorage
+            let reactions = JSON.parse(localStorage.getItem('reactions')) || {};
+            reactions[id] = (reactions[id] || 0) + 1;
+            localStorage.setItem('reactions', JSON.stringify(reactions));
+        }
+    </script>
+</body>
+</html>
