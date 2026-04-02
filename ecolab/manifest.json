@@ -1,0 +1,51 @@
+{
+  "name": "Rural Ecolab — Analítica Contable",
+  "short_name": "Ecolab",
+  "description": "Analítica contable profesional para Rural Ecolab: PyG, Balance, Cashflow, Previsiones y Desviaciones.",
+  "start_url": "/ecolab/",
+  "scope": "/ecolab/",
+  "display": "standalone",
+  "orientation": "landscape",
+  "theme_color": "#1B3A5C",
+  "background_color": "#F0F2F5",
+  "lang": "es-ES",
+  "dir": "ltr",
+  "categories": ["finance", "business", "productivity"],
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Dashboard",
+      "short_name": "Dashboard",
+      "description": "Ver resumen financiero",
+      "url": "/ecolab/index.html",
+      "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Importar Datos",
+      "short_name": "Importar",
+      "description": "Subir nueva PyG o Memoria",
+      "url": "/ecolab/importar.html",
+      "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Desviaciones",
+      "short_name": "Desviaciones",
+      "description": "Análisis de desviaciones",
+      "url": "/ecolab/desviaciones.html",
+      "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }]
+    }
+  ]
+}
